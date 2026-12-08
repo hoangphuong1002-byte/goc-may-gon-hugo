@@ -1,0 +1,16 @@
+{{ define "main" }}
+<article class="article-single">
+  <header class="article-header">
+    <h1>{{ .Title }}</h1>
+    {{ if not .Date.IsZero }}<div class="post-meta">Cập nhật: {{ .Date.Format "02/01/2006" }}</div>{{ end }}
+  </header>
+  {{ with .Params.featured_image }}
+  <figure class="featured-wrap">
+    <img src="{{ . }}" alt="{{ $.Title }}">
+  </figure>
+  {{ end }}
+  <div class="article-body">
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}

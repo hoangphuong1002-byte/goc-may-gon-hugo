@@ -1,0 +1,8 @@
+baseURL = "https://gocmaygon.pages.dev/"
+languageCode = "vi-vn"
+title = "Góc Máy Gọn — Review Phụ Kiện Công Nghệ & Setup Bàn Làm Việc"
+hasCJKLanguage = false
+
+[params]
+  description = "Đánh giá khách quan phụ kiện công nghệ, sạc nhanh GaN, đèn bàn và setup bàn làm việc gọn gàng."
+  brand = "Góc Máy Gọn"

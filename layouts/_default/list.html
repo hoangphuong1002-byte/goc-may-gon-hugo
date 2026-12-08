@@ -1,0 +1,18 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+<div class="post-grid">
+  {{ range .Pages }}
+  {{ $post := . }}
+  <article class="post-card">
+    {{ with $post.Params.featured_image }}
+    <a href="{{ $post.RelPermalink }}"><img src="{{ . }}" alt="{{ $post.Title }}" loading="lazy"></a>
+    {{ end }}
+    <div class="post-card-body">
+      <div class="post-meta">{{ $post.Date.Format "02/01/2006" }}</div>
+      <h2><a href="{{ $post.RelPermalink }}">{{ $post.Title }}</a></h2>
+      <p>{{ $post.Summary | plainify | truncate 130 }}</p>
+    </div>
+  </article>
+  {{ end }}
+</div>
+{{ end }}

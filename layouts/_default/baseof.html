@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | Góc Máy Gọn{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+  <meta property="og:title" content="{{ .Title }}">
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  {{ with .Params.featured_image }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="/">Góc Máy Gọn</a>
+      <nav class="nav-links">
+        <a href="/posts/">Bài viết</a>
+        <a href="/gioi-thieu/">Giới thiệu</a>
+        <a href="/minh-bach-tiep-thi/">Minh bạch Affiliate</a>
+        <a href="/chinh-sach-bao-mat/">Bảo mật</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container main-content">
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>© {{ now.Year }} <strong>Góc Máy Gọn</strong> — Review Phụ Kiện Công Nghệ &amp; Setup Bàn Làm Việc.</p>
+      <p class="footer-note">Một số liên kết trên trang là liên kết tiếp thị liên kết Shopee chính hãng.</p>
+    </div>
+  </footer>
+</body>
+</html>
